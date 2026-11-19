@@ -2,7 +2,7 @@
 
 The UCM toolkit supports environment checks and capacity planning before deployment, plus metrics inspection and performance diagnosis during operation. Choose a tool to inspect the host, measure storage or device-copy bandwidth, or record serving metrics and NIC traffic.
 
-Five command-line tools share the `ucm-toolkit` entry point, a standalone Python package that requires a separate installation. The KV Cache calculator runs directly in this documentation site and needs no CLI installation.
+Six command-line tools share the `ucm-toolkit` entry point, a standalone Python package that requires a separate installation. The KV Cache calculator runs directly in this documentation site and needs no CLI installation.
 
 ## Tool List
 
@@ -14,6 +14,7 @@ Five command-line tools share the `ucm-toolkit` entry point, a standalone Python
 | Cross-node transfers are slow; inspect NIC load and traffic distribution | [nic-monitor](user/nic-monitor.md) | Per-NIC send/receive rates, utilization and CSV records for later review |
 | KV loading is slow; measure the host-to-device copy step independently | [dev-sandbox](user/dev-sandbox.md) | Timings and bandwidth for selected copy, transfer or I/O test cases |
 | Estimate KV memory needs before changing context length, batch size or parallelism | [KV Cache calculator](kv-cache-calculator.md) | KV capacity estimates from model and execution settings, and token capacity for a given KV memory budget |
+| Replay block-access traces to measure reuse, compare eviction policies, or size the cache | [cache-sim](user/cache-sim.md) | Reuse ratio, reuse distance, hit-rate curves, and capacity recommendations for a target hit rate |
 
 Each tool page introduces its purpose and use cases before dependencies, parameters and examples. Start with an environment precheck before deployment. Once the service is running, use metrics and NIC traffic to narrow the investigation, then test storage or device copies independently.
 
@@ -51,6 +52,7 @@ The base CLI only depends on the Python standard library. Individual tools requi
 | `nic-monitor` | Linux, `bash`, `ethtool`, and root or sudo privileges to read NIC statistics. |
 | `metrics-view` | Only depends on Python standard library (`sqlite3` built-in); collection requires an accessible Prometheus/OpenMetrics `/metrics` HTTP endpoint. |
 | `precheck` | Core checks only depend on Python standard library; bandwidth benchmark requires the UCM main package (native extensions) and `numpy`, Linux only. |
+| `cache-sim` | Only depends on Python standard library. |
 
 For `dev-sandbox` backend detection priority and switching, see the [dev-sandbox Developer Guide](developer/dev-sandbox.md).
 
@@ -73,6 +75,7 @@ ucm-toolkit doctor dev-sandbox
 ucm-toolkit doctor posix-aio
 ucm-toolkit doctor nic-monitor
 ucm-toolkit doctor precheck
+ucm-toolkit doctor cache-sim
 ```
 
 Build tools:

@@ -79,6 +79,7 @@ def init_builtin_tools() -> None:
     """Register built-in top-level toolkit tools."""
     if _TOOLS:
         return
+    from .tools.cache_sim import CacheSimTool
     from .tools.dev_sandbox import DevSandboxTool
     from .tools.metrics_view import MetricsViewTool
     from .tools.nic_monitor import NicMonitorTool
@@ -86,6 +87,7 @@ def init_builtin_tools() -> None:
     from .tools.precheck import PrecheckTool
     from .tools.sglang_model_check import SglangModelCheckTool
 
+    register(CacheSimTool())
     register(DevSandboxTool())
     register(MetricsViewTool())
     register(PosixAioTool())
